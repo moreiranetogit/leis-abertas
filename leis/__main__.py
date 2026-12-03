@@ -48,7 +48,7 @@ def formatar_norma(r: dict) -> str:
     linhas = [r["titulo"], "  " + " · ".join(x for x in (ident, onde, sit) if x)]
     if r.get("ementa"):
         linhas.append("  Ementa: " + _corta(r["ementa"], 400))
-    linhas.append("  Arquivo: " + r["caminho"])
+    linhas.append("  Arquivo: " + (r.get("arquivo") or r["caminho"]))
     linhas.append(f"  Fonte: {r.get('fonte') or '?'} · base: {r.get('baixado_em') or '?'}"
                   + (f" · texto: {r['versao_texto']}" if r.get("versao_texto") else ""))
     return "\n".join(linhas)
@@ -85,7 +85,8 @@ def _achar_norma(a, texto: str) -> tuple[dict, list[dict]]:
 
 def cmd_norma(a):
     r, outras = _achar_norma(a, " ".join(a.norma))
-    dados = {"ok": True, "norma": _publico(r), "outras": [o["caminho"] for o in outras]}
+    r = dict(r, arquivo=indice.caminho_em(a.acervo, r["caminho"]))
+    dados = {"ok": True, "norma": dict(_publico(r), arquivo=r["arquivo"]), "outras": [o["caminho"] for o in outras]}
     txt = formatar_norma(r)
     if outras:
         txt += "\n  (+%d candidata(s): %s)" % (len(outras), "; ".join(o["caminho"] for o in outras[:3]))
@@ -102,18 +103,20 @@ def cmd_artigo(a):
     if not ex:
         n = len(consulta._RE_ART_ESTRITO.findall(corpo)) or len(consulta._RE_ART_RELAXADO.findall(corpo))
         raise Falha(f'Artigo "{artigo}" não encontrado em {r["titulo"]} ({n} marcadores de artigo no texto).')
-    dados = {"ok": True, "norma": _publico(r), "artigo": str(artigo), "texto": ex["texto"],
+    dados = {"ok": True, "norma": _publico(r), "artigo": str(artigo), "aviso": consulta.aviso_situacao(r), "texto": ex["texto"],
              "ocorrencias": ex["ocorrencias"], "linha": ex["linha"]}
     txt = ex["texto"]
     if ex["ocorrencias"] > 1:
         txt += f"\n(aviso: {ex['ocorrencias']} ocorrências deste número no texto; mostrada a 1ª, linha {ex['linha']})"
+    if dados["aviso"]:
+        txt = dados["aviso"] + "\n" + txt
     return dados, txt + "\n" + rodape(r)
 
 
 def cmd_sumula(a):
     fichas = list(a.args)
     if len(fichas) < 2:
-        raise Falha('Use: sumula <stj|stf|sv|tst|tnu|trf4> <número>  (ex.: sumula stj 369; sumula sv 13)')
+        raise Falha('Use: sumula <stj|stf|sv|tst|tnu|trf4|tjpr> <número>  (ex.: sumula stj 369; sumula sv 13)')
     numero, trib = fichas[-1], " ".join(fichas[:-1]).lower()
     if "vinculante" in trib or trib in ("sv", "stf sv"):
         trib = "sv"
@@ -122,8 +125,9 @@ def cmd_sumula(a):
         raise Falha(f"Súmula não encontrada: {trib} {numero}.")
     _, corpo = consulta.ler_corpo(a.acervo, r["caminho"])
     texto = corpo.strip() if a.completo else consulta.resumir_sumula(corpo)
-    dados = {"ok": True, "norma": _publico(r), "texto": texto}
-    return dados, r["titulo"] + "\n" + texto + "\n" + rodape(r)
+    aviso = consulta.aviso_situacao(r)
+    dados = {"ok": True, "norma": _publico(r), "aviso": aviso, "texto": texto}
+    return dados, r["titulo"] + "\n" + (aviso + "\n" if aviso else "") + texto + "\n" + rodape(r)
 
 
 def cmd_buscar(a):
@@ -182,7 +186,8 @@ def montar_parser() -> argparse.ArgumentParser:
     def comuns(p, suprimir):
         d = argparse.SUPPRESS if suprimir else None
         p.add_argument("--acervo", default=d or os.environ.get("LEIS_ACERVO", indice.ACERVO_PADRAO),
-                       help="pasta do acervo (padrão: $LEIS_ACERVO ou %s)" % indice.ACERVO_PADRAO)
+                       help="pasta do acervo, ou várias separadas por '%s', em ordem de prioridade (padrão: %s)"
+                       % (os.pathsep, indice.ACERVO_PADRAO))
         p.add_argument("--db", default=d or os.environ.get("LEIS_DB", indice.DB_PADRAO), help="índice SQLite")
         p.add_argument("--json", action="store_true", default=d or False, help="saída estruturada em JSON")
         p.add_argument("--uf", default=d, help="restringe à UF (ex.: PR)")
@@ -225,7 +230,7 @@ def main(argv=None) -> int:
     for padrao in ("uf", "tipo", "desde", "tribunal"):
         if not hasattr(a, padrao):
             setattr(a, padrao, None)
-    a.acervo = os.path.abspath(a.acervo)
+    a.acervo = os.pathsep.join(indice.lista_acervos(a.acervo))
     try:
         dados, texto = a.fn(a)
     except Falha as exc:

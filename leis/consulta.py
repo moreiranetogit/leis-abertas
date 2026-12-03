@@ -10,7 +10,7 @@ import pathlib
 import re
 import sqlite3
 
-from .indice import (ACERVO_PADRAO, DB_PADRAO, _PASTAS, _slug, ler_registro, parse_front_matter,
+from .indice import (DB_PADRAO, _PASTAS, _slug, caminho_em, ler_registro, lista_acervos, parse_front_matter,
                      sem_acento)
 
 # ---------------------------------------------------------------- identificação
@@ -132,7 +132,15 @@ def _fs_localizar(acervo: str, ident: dict) -> list[dict]:
     """Sem índice: acha o arquivo por convenção de nomes (federal/<pasta>/<ano>/<pref>-<n>-<ano>-mm-dd.md)."""
     if ident["tipo"] == "cf":
         rel = "constituicao.md"
-        return [ler_registro(acervo, rel)[0]] if os.path.isfile(os.path.join(acervo, rel)) else []
+        return [ler_registro(acervo, rel)[0]] if os.path.isfile(caminho_em(acervo, rel)) else []
+    for raiz in lista_acervos(acervo):
+        achados = _fs_localizar_em(raiz, ident)
+        if achados:
+            return achados
+    return []
+
+
+def _fs_localizar_em(acervo: str, ident: dict) -> list[dict]:
     pasta = _PASTA_DE.get(ident["tipo"])
     base = os.path.join(acervo, "federal", pasta or "")
     if not pasta or not os.path.isdir(base):
@@ -178,7 +186,7 @@ def localizar(con, acervo: str, ident: dict, uf: str | None = None) -> list[dict
 
 
 def ler_corpo(acervo: str, rel: str) -> tuple[dict, str]:
-    with open(os.path.join(acervo, rel), "rb") as f:
+    with open(caminho_em(acervo, rel), "rb") as f:
         texto = f.read().decode("utf-8", errors="replace")
     return parse_front_matter(texto)
 
@@ -239,12 +247,13 @@ _SUMULA_PASTAS = {  # tribunal -> (pasta, prefixo do arquivo, tipo_chave, tribun
     "sv": ("jurisprudencia/stf/sumulas-vinculantes", "sumula-vinculante", "sv", "STF"),
     "tst": ("jurisprudencia/tst/sumulas", "sumula", "sumula", "TST"),
     "tnu": ("jurisprudencia/tnu/sumulas", "sumula", "sumula", "TNU"),
+    "tjpr": ("jurisprudencia/tjpr/sumulas", "sumula", "sumula", "TJPR"),
     "trf4": ("jurisprudencia/trf4/sumulas", "sumula", "sumula", "TRF4"),
 }
 _SUMULA_ALIAS = {"sumula vinculante": "sv", "vinculante": "sv", "stf sv": "sv", "tribunal superior do trabalho": "tst"}
 _RE_CORTE_SUMULA = re.compile(
     r"^(?:Fonte(?: de Publica[çc][ãa]o)?|Refer[êe]ncias? Legislativas?|Excerto|Precedentes|Indexa[çc][ãa]o|"
-    r"Legisla[çc][ãa]o)\b|^#{1,3}[ \t]*Registro original|^```", re.I | re.M)
+    r"Legisla[çc][ãa]o)\b|^#{1,3}[ \t]*Hist[óo]rico\b|^#{1,3}[ \t]*Registro original|^```", re.I | re.M)
 
 
 def localizar_sumula(con, acervo: str, tribunal: str, numero: str) -> dict | None:
@@ -255,7 +264,7 @@ def localizar_sumula(con, acervo: str, tribunal: str, numero: str) -> dict | Non
         return None
     pasta, pref, tc, nome_trib = _SUMULA_PASTAS[trib]
     rel = f"{pasta}/{pref}-{n}.md"
-    if os.path.isfile(os.path.join(acervo, rel)):
+    if os.path.isfile(caminho_em(acervo, rel)):
         return ler_registro(acervo, rel)[0]
     if con is not None:
         r = con.execute("SELECT * FROM normas WHERE tipo_chave=? AND numero_norm=? AND upper(tribunal)=? LIMIT 1",
@@ -263,6 +272,16 @@ def localizar_sumula(con, acervo: str, tribunal: str, numero: str) -> dict | Non
         if r:
             return dict(r)
     return None
+
+
+def aviso_situacao(r: dict) -> str:
+    """Alerta para texto cancelado/revogado ou com redação alterada ('' se não houver o que avisar)."""
+    sit = (r.get("situacao") or "").strip()
+    if r.get("revogada"):
+        return "ATENÇÃO, NÃO VIGENTE: " + (sit or "consta como cancelada ou revogada")
+    if sit and sem_acento(sit) not in ("vigente", "em vigor", "aprovado"):
+        return "Situação: " + sit
+    return ""
 
 
 def resumir_sumula(corpo: str) -> str:

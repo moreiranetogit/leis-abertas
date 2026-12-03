@@ -7,7 +7,7 @@ O texto da skill está em [leis-local/SKILL.md](leis-local/SKILL.md). O acervo *
 ## Pré-requisitos
 
 1. **Python 3.11 ou superior.** A CLI usa só a biblioteca padrão. O comando da skill é `python -I "D:/Claude/leis-abertas/leis" <subcomando>`, que executa a pasta `leis` e não exige `pip install`. Atenção: `python -I -m leis` não funciona, porque o `-I` tira a pasta atual do caminho de importação.
-2. **Acervo** em `D:/Claude/Leis REPO`, ou apontado pela variável de ambiente `LEIS_ACERVO`.
+2. **Acervo**: uma pasta ou várias, em ordem de prioridade, separadas por `;` no Windows e `:` nos demais. Informe em `indexar --acervo`; as consultas seguintes usam as mesmas.
 3. **Índice** `dados/indice.sqlite`, criado com `python -I "D:/Claude/leis-abertas/leis" indexar`. Para a busca no corpo (`texto`), use `indexar --com-texto`. Sem o índice, `norma` e `artigo` (normas federais) e `sumula` continuam funcionando; `buscar` e `texto` não, e a skill recorre ao fallback por arquivos (seção 6 do SKILL.md).
 
 Teste rápido, antes de instalar a skill:

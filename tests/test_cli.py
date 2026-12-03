@@ -385,5 +385,69 @@ class TestIntegracao(unittest.TestCase):
         self.assertIn("Texto do artigo 94", out)
 
 
+class TestDoisAcervos(unittest.TestCase):
+    """O acervo prioritário prevalece e esconde as pastas listadas em _substitui.txt."""
+
+    SUM = """---
+titulo: "Súmula nº {n} do STJ"
+tribunal: "STJ"
+tipo: "Súmula"
+numero: "{n}"
+revogada: {rev}
+situacao: "{sit}"
+fonte: "https://example.org"
+baixado_em: 2026-10-27
+---
+# Súmula nº {n} do STJ
+
+Enunciado {marca}.
+
+## Histórico
+
+Redação antiga.
+"""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.novo, self.base = os.path.join(tmp.name, "novo"), os.path.join(tmp.name, "base")
+        self.db = os.path.join(tmp.name, "i.sqlite")
+        self.acervo = self.novo + os.pathsep + self.base
+        self.grava(self.base, "constituicao.md", CF)
+        self.grava(self.base, "jurisprudencia/stj/sumulas/sumula-1.md", self.sumula(1, "false", "vigente", "velho"))
+        self.grava(self.base, "jurisprudencia/stj/sumulas/sumula-2.md", self.sumula(2, "false", "vigente", "velho"))
+        self.grava(self.novo, "jurisprudencia/stj/sumulas/sumula-1.md",
+                   self.sumula(1, "true", "Cancelada em 2022", "novo"))
+        self.grava(self.novo, "_substitui.txt", "# comentário\njurisprudencia\n")
+
+    def sumula(self, n, rev, sit, marca):
+        return self.SUM.format(n=n, rev=rev, sit=sit, marca=marca)
+
+    @staticmethod
+    def grava(raiz, rel, texto):
+        p = os.path.join(raiz, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(texto)
+
+    def test_prioridade_substituicao_e_aviso(self):
+        self.assertEqual(sorted(indice.listar_arquivos(self.acervo)),
+                         ["constituicao.md", "jurisprudencia/stj/sumulas/sumula-1.md"])
+        op = ["--acervo", self.acervo, "--db", self.db]
+        for com_indice in (False, True):
+            if com_indice:
+                self.assertEqual(_executar("indexar", *op)[0], 0)
+                self.assertEqual(indice.acervo_padrao(self.db), self.acervo)
+            c, s, _ = _executar("sumula", "stj", "1", *op)
+            self.assertEqual(c, 0)
+            self.assertIn("Enunciado novo", s)
+            self.assertIn("NÃO VIGENTE: Cancelada em 2022", s)
+            self.assertNotIn("Redação antiga", s)
+            self.assertEqual(_executar("sumula", "stj", "2", *op)[0], 1)     # escondida
+            c, s, _ = _executar("artigo", "cf", "5", *op)                    # vem da base
+            self.assertEqual(c, 0)
+            self.assertIn("iguais perante a lei", s)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

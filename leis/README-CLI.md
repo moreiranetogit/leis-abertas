@@ -15,6 +15,12 @@ python -I leis <comando> ...        # modo isolado: executa a PASTA leis (funcio
 > `python -I -m leis` **não funciona**: `-I` remove o diretório atual do `sys.path` e o pacote não é achado.
 
 Acervo: `--acervo CAMINHO` ou variável `LEIS_ACERVO` (padrão: a pasta de onde o índice foi construído; sem índice, `leis-abertas-acervo` ao lado do projeto).
+
+Dois ou mais acervos: separe por `;` no Windows e `:` nos demais, em ordem de prioridade (`--acervo "acervo-proprio;base"`).
+Se o mesmo arquivo existe nos dois, vale o primeiro. Um acervo pode trazer `_substitui.txt`, com uma pasta por linha:
+nessas pastas ele vale sozinho, e as dos acervos seguintes são ignoradas.
+
+Texto cancelado ou revogado sai com a linha `ATENÇÃO, NÃO VIGENTE` (campo `aviso` no `--json`).
 Índice: `--db CAMINHO` ou `LEIS_DB` (padrão `dados/indice.sqlite`). `--json` em qualquer comando.
 
 ## Comandos

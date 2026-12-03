@@ -94,7 +94,7 @@
         },
         {
           "t": "Fazer a CLI ler também o acervo próprio (súmulas corrigidas, PR, FONAJE)",
-          "feito": false
+          "feito": true
         }
       ]
     },

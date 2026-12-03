@@ -9,7 +9,7 @@ O acervo é Markdown convertido automaticamente de fontes oficiais e lido pela C
 
 **Ambiente** (se mudar de lugar, troque `D:/Claude/leis-abertas` e `D:/Claude/Leis REPO` em todo este arquivo):
 - comando: `python -I "D:/Claude/leis-abertas/leis" <subcomando>`, que executa a pasta e roda de qualquer diretório. `python -I -m leis` NÃO funciona (o `-I` tira a pasta atual do `sys.path`);
-- acervo `D:/Claude/Leis REPO` (variável `LEIS_ACERVO`); índice `D:/Claude/leis-abertas/dados/indice.sqlite` (variável `LEIS_DB`);
+- dois acervos combinados pelo índice: `D:/Claude/leis-abertas-acervo` (tem prioridade; vale sozinho para jurisprudência, tratados e Paraná) e `D:/Claude/Leis REPO` (federal, reguladores e municípios). A variável `LEIS_ACERVO` aceita os dois, separados por `;` no Windows; índice `D:/Claude/leis-abertas/dados/indice.sqlite` (variável `LEIS_DB`);
 - somente leitura: nunca alterar o acervo nem reconstruir o índice (`indexar`) por conta própria; avisar o titular.
 
 ## 1. Quando usar
@@ -17,8 +17,8 @@ O acervo é Markdown convertido automaticamente de fontes oficiais e lido pela C
 Primeira opção, antes da web, para:
 - texto literal de lei, lei complementar, decreto-lei, decreto, MP, emenda constitucional e CF/88;
 - ato de regulador federal selecionado (MAPA, BCB/CMN, RFB, MTE, INSS, CONFAZ, PGFN, CARF, IBAMA, MDA e outros);
-- súmula, súmula vinculante, tema repetitivo e repercussão geral (STF, STJ, TST, TNU, TRF4, TCU);
-- legislação estadual do Paraná, quando constar (coleta em andamento: em 23/10/2026 havia só a Constituição e as ECs); municípios do PR são parciais;
+- súmula, súmula vinculante, tema repetitivo e repercussão geral (STF, STJ, TST, TNU, TRF4, TCU); súmulas do TJPR, enunciados das Turmas Recursais e das Câmaras do TJPR e do FONAJE (estes por `buscar ... --tribunal TJPR` ou `--tribunal FONAJE`);
+- legislação estadual do Paraná, quando constar (coleta em andamento: em 03/12/2026 havia Constituição, ECs, leis complementares, quase todas as leis de 2024, parte das de 2026 e a Lei 11.054/1995); municípios do PR são parciais;
 - conferir citação já escrita em minuta, peça ou parecer ("o art. 95, II, da Lei 4.504/64 diz isso mesmo?").
 
 A skill entrega o texto literal da base, não análise jurídica. Acórdãos isolados, doutrina e lei de outro estado ficam fora (seção 3).
@@ -28,7 +28,7 @@ A skill entrega o texto literal da base, não análise jurídica. Acórdãos iso
 ```
 python -I "D:/Claude/leis-abertas/leis" norma "lei 4504/1964"       # metadados, situação, caminho do arquivo
 python -I "D:/Claude/leis-abertas/leis" artigo "lei 4504/1964" 95   # só o artigo, com rodapé de título, fonte e data da base
-python -I "D:/Claude/leis-abertas/leis" sumula stj 369 --json       # stj, stf, sv, tst, tnu, trf4
+python -I "D:/Claude/leis-abertas/leis" sumula stj 369 --json       # stj, stf, sv, tst, tnu, trf4, tjpr
 python -I "D:/Claude/leis-abertas/leis" buscar "arrendamento rural" --limite 10   # título e ementa
 python -I "D:/Claude/leis-abertas/leis" texto "termos exatos"       # corpo, com trechos
 ```
@@ -73,6 +73,7 @@ Fontes preferidas: planalto.gov.br e normas.leg.br (federal), in.gov.br (DOU), n
    - `versao_texto` "original" ou "publicação original" = sem alterações posteriores incorporadas (é o caso do Decreto 59.566/1966 na base): conferir alterações na fonte antes de afirmar a redação atual.
    - Ler as marcas no próprio dispositivo (em itálico nas leis, entre parênteses simples na CF): `(Revogado pela ...)`, `(... com redação dada pela ...)`, `(Redação dada pela ...)`, `(Incluído pela ...)`, `(Vide ...)`, `(Vigência)`, `VETADO`.
    - Na lista do `buscar`, `[REVOGADA]` marca a norma revogada; sua ausência não prova vigência.
+   - A CLI abre a resposta com "ATENÇÃO, NÃO VIGENTE" (campo `aviso` no `--json`) quando a súmula ou a norma consta como cancelada ou revogada: repetir o aviso ao usuário. A falta de aviso não prova vigência: os cadernos oficiais nem sempre anotam o cancelamento (ex.: Súmula 506 do STF) nem a superação pela jurisprudência.
    - Dispositivo revogado nunca é citado como vigente; informar a alteração mesmo que o usuário não pergunte.
 4. **Súmulas e temas.** `revogada: true` ou `situacao: Cancelado` = cancelada (a Súmula 94 do STJ, por exemplo, traz no texto o aviso de cancelamento); "Afetado" ou "RE Pendente" = sem tese firmada; "Não há repercussão geral" = tema sem repercussão geral.
 5. **Nunca inventar nem aproximar** número de artigo, parágrafo, inciso ou súmula. Se o dispositivo não existir, dizer que não foi encontrado e oferecer `buscar`.
@@ -115,11 +116,11 @@ python -I "D:/Claude/leis-abertas/leis" buscar "crédito rural" --tipo resolucao
 ```
 Listar os candidatos por título e órgão (aparecem também resoluções de outros órgãos, como a do MMA) e escolher o ato. `norma` e `artigo` não entendem resolução: `Read` do arquivo indicado (cabeçalho com `limit: 20`) e depois o dispositivo por `Grep -n` e `Read` com `offset` e `limit`. Em 23/10/2026 a lista incluía a Resolução CMN nº 5.263/2025 (`versao_texto`: publicação original; `revogada: null`). Esse ato só altera o MCR ("(NR)"): citar a alteração como tal e remeter o texto consolidado ao site do BCB.
 
-**5. Fora da base.** "Qual o texto da Lei Florestal do Paraná (Lei estadual 11.054/1995)?"
+**5. Fora da base.** "Qual o texto da Lei estadual do Paraná 15.608/2007?"
 ```
-python -I "D:/Claude/leis-abertas/leis" norma "lei estadual PR 11054/1995"
+python -I "D:/Claude/leis-abertas/leis" norma "lei estadual PR 15608/2007"
 ```
-Em 23/10/2026 a resposta foi "Norma não encontrada" (exit 1), pois o PR tinha só a Constituição e as ECs. Dizer isso, buscar em legislacao.pr.gov.br e responder com "Origem: web (URL), acesso em AAAA-MM-DD; não consta da base local", mais `[CONFERIR FONTE OFICIAL]` se for para peça.
+Em 03/12/2026 a resposta foi "Norma não encontrada" (exit 1), pois faltam as leis ordinárias do PR de quase todos os anos. Dizer isso, buscar em legislacao.pr.gov.br e responder com "Origem: web (URL), acesso em AAAA-MM-DD; não consta da base local", mais `[CONFERIR FONTE OFICIAL]` se for para peça.
 
 ## 6. Fallback sem CLI ou sem índice
 
@@ -130,7 +131,7 @@ Usar quando a CLI falhar, o índice não existir (`buscar` e `texto`), o `texto`
    Bash:               git -C "D:/Claude/Leis REPO" ls-files -- "federal/leis-ordinarias/1964" | grep "lei-4504-"
    ```
    Neste checkout parcial o `git ls-files` falhou (caminho inválido do ES no índice, exit 139); se ocorrer, use `git -C "D:/Claude/Leis REPO" ls-tree -r --name-only HEAD -- federal/leis-ordinarias/1964` ou só o Glob. Só existe em disco o que está nas pastas do checkout parcial.
-2. **Outras pastas.** `jurisprudencia/stj/sumulas/sumula-N.md`, `stj/repetitivos/tema-N.md`, `stf/sumulas/sumula-N.md`, `stf/sumulas-vinculantes/sumula-vinculante-N.md`, `stf/repercussao-geral/tema-N.md`, `tst/sumulas`, `tst/orientacoes-jurisprudenciais`, `tnu`, `trf4/sumulas`, `outros-tribunais/tcu`. Reguladores: `reguladores/<orgao>/<tipo>/AAAA/` (RFB: `reguladores/rfb/AAAA/`). Paraná: `estaduais/PR/`.
+2. **Outras pastas.** `jurisprudencia/stj/sumulas/sumula-N.md`, `stj/repetitivos/tema-N.md`, `stf/sumulas/sumula-N.md`, `stf/sumulas-vinculantes/sumula-vinculante-N.md`, `stf/repercussao-geral/tema-N.md`, `tst/sumulas`, `tst/oj-*`, `tst/precedentes-normativos`, `tjpr/`, `fonaje/`, `tnu`, `trf4/sumulas`, `outros-tribunais/tcu`. Reguladores: `reguladores/<orgao>/<tipo>/AAAA/` (RFB: `reguladores/rfb/AAAA/`). Paraná: `estaduais/PR/`. Jurisprudência, tratados e Paraná: ler SEMPRE em `D:/Claude/leis-abertas-acervo`, nunca em `D:/Claude/Leis REPO`, que traz súmulas canceladas como vigentes.
 3. **Cabeçalho.** `Read` com `limit: 20` mostra `revogada`, `versao_texto`, `fonte` e `baixado_em`.
 4. **Dispositivo.** `Grep -n '^\*\*Art\. 95[.º ]'` no arquivo (o cabeçalho vem em negrito: `**Art. 95.**`, `**Art. 1º**`); `Grep -n '^\*\*Art\. '` mostra o artigo seguinte e fecha o intervalo; `Read` com `offset` e `limit` exatos.
 5. Citar como no fluxo normal (seção 2, passo 4), avisando que a leitura foi manual, sem a CLI.

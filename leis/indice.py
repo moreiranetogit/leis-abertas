@@ -35,6 +35,41 @@ RAIZ_PROJETO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PADRAO = os.path.join(RAIZ_PROJETO, "dados", "indice.sqlite")
 
 
+ARQ_SUBSTITUI = "_substitui.txt"
+
+
+def lista_acervos(acervo: str) -> list[str]:
+    """"A;B" (separador do sistema: ';' no Windows, ':' nos demais) -> [A, B], em ordem de prioridade."""
+    return [os.path.abspath(p) for p in acervo.split(os.pathsep) if p.strip()]
+
+
+def _substituidos(raiz: str) -> tuple[str, ...]:
+    """Pastas em que este acervo vale sozinho, escondendo as dos acervos seguintes (arquivo _substitui.txt)."""
+    try:
+        with open(os.path.join(raiz, ARQ_SUBSTITUI), encoding="utf-8-sig") as f:
+            return tuple(x.strip().strip("/") for x in f if x.strip() and not x.lstrip().startswith("#"))
+    except OSError:
+        return ()
+
+
+def _coberto(rel: str, prefixos) -> bool:
+    return any(rel == p or rel.startswith(p + "/") for p in prefixos)
+
+
+def caminho_em(acervo: str, rel: str) -> str:
+    """Caminho real de `rel` no acervo de maior prioridade que o tem (no 1º acervo, se nenhum tiver)."""
+    raizes = lista_acervos(acervo)
+    if len(raizes) == 1:
+        return os.path.join(raizes[0], rel)
+    for raiz in raizes:
+        p = os.path.join(raiz, rel)
+        if os.path.exists(p):
+            return p
+        if _coberto(rel, _substituidos(raiz)):
+            return p
+    return os.path.join(raizes[0], rel)
+
+
 def acervo_padrao(db: str = DB_PADRAO) -> str:
     """Acervo usado quando não há --acervo nem $LEIS_ACERVO.
 
@@ -48,7 +83,7 @@ def acervo_padrao(db: str = DB_PADRAO) -> str:
                 linha = con.execute("SELECT valor FROM meta WHERE chave = 'acervo'").fetchone()
             finally:
                 con.close()
-            if linha and os.path.isdir(linha[0]):
+            if linha and all(os.path.isdir(p) for p in lista_acervos(linha[0])):
                 return linha[0]
         except sqlite3.Error:
             pass
@@ -298,7 +333,7 @@ def registro_de_texto(rel: str, texto: str) -> tuple[dict, str]:
 
 def ler_registro(acervo: str, rel: str, com_texto: bool = False) -> tuple[dict, str | None]:
     """Lê um arquivo do acervo e devolve (registro, corpo|None)."""
-    caminho = os.path.join(acervo, rel)
+    caminho = caminho_em(acervo, rel)
     with open(caminho, "rb") as f:
         bruto = f.read() if com_texto else f.read(8192)
     texto = bruto.decode("utf-8", errors="replace")
@@ -311,7 +346,19 @@ def ler_registro(acervo: str, rel: str, com_texto: bool = False) -> tuple[dict, 
 
 # ------------------------------------------------------------------ listagem
 def listar_arquivos(acervo: str, so: str | None = None) -> dict[str, tuple[int, int]]:
-    """{caminho_relativo: (tamanho, mtime_ns)} dos .md do acervo (ignora nomes iniciados por _ ou .)."""
+    """{caminho_relativo: (tamanho, mtime_ns)} dos .md, já combinando os acervos por prioridade."""
+    achados: dict[str, tuple[int, int]] = {}
+    escondidos: tuple[str, ...] = ()
+    for raiz in lista_acervos(acervo):
+        for rel, dados in _listar_um(raiz, so).items():
+            if rel not in achados and not _coberto(rel, escondidos):
+                achados[rel] = dados
+        escondidos += _substituidos(raiz)
+    return achados
+
+
+def _listar_um(acervo: str, so: str | None = None) -> dict[str, tuple[int, int]]:
+    """Arquivos .md de uma só pasta de acervo (ignora nomes iniciados por _ ou .)."""
     achados: dict[str, tuple[int, int]] = {}
     so = (so or "").strip("/\\").replace("\\", "/")
     bases = [so] if so else list(ARQUIVOS_RAIZ) + list(RAIZES)
@@ -398,9 +445,11 @@ def construir(acervo: str = ACERVO_PADRAO, db: str = DB_PADRAO, com_texto: bool 
               saida=lambda m: print(m, flush=True)) -> dict:
     """Constrói/atualiza o índice. Devolve estatísticas (dict)."""
     t0 = time.perf_counter()
-    acervo = os.path.abspath(acervo)
-    if not os.path.isdir(acervo):
-        raise SystemExit(f"Acervo não encontrado: {acervo}")
+    raizes = lista_acervos(acervo)
+    for raiz in raizes:
+        if not os.path.isdir(raiz):
+            raise SystemExit(f"Acervo não encontrado: {raiz}")
+    acervo = os.pathsep.join(raizes)
     saida(f"Acervo: {acervo}")
     arquivos = listar_arquivos(acervo, so)
     t_lista = time.perf_counter() - t0
@@ -535,7 +584,7 @@ def construir(acervo: str = ACERVO_PADRAO, db: str = DB_PADRAO, com_texto: bool 
 
 def configurar_parser(p: argparse.ArgumentParser) -> argparse.ArgumentParser:
     p.add_argument("--acervo", default=os.environ.get("LEIS_ACERVO", ACERVO_PADRAO),
-                   help="pasta do acervo (padrão: $LEIS_ACERVO ou %(default)s)")
+                   help="pasta do acervo, ou várias separadas por '%s', em ordem de prioridade" % os.pathsep)
     p.add_argument("--db", default=os.environ.get("LEIS_DB", DB_PADRAO), help="arquivo SQLite de saída")
     p.add_argument("--com-texto", action="store_true",
                    help="indexa também o corpo (FTS5 sem cópia do texto; bem mais lento e maior)")

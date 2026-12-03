@@ -28,7 +28,7 @@ Projeto em desenvolvimento. O plano completo está em [docs/PRD.md](docs/PRD.md)
 - **Em andamento:** coleta da legislação do Paraná e publicação do repositório de dados `leis-abertas-acervo`, que **ainda não está disponível**.
 - **Enquanto isso:** a CLI funciona com um clone do [ctresb/leis](https://github.com/ctresb/leis), indicado em `LEIS_ACERVO` ou `--acervo`.
 
-> **Atenção às súmulas do STJ:** a base do `ctresb/leis` examinada em outubro de 2026 trazia como vigentes súmulas já canceladas ou alteradas. A lista está em [docs/stj-sumulas-divergencias.md](docs/stj-sumulas-divergencias.md). Confira sempre no site do tribunal.
+> **Atenção às súmulas do STJ:** a base do `ctresb/leis` examinada em outubro de 2026 trazia como vigentes súmulas já canceladas ou alteradas. A lista está em [docs/stj-sumulas-divergencias.md](docs/stj-sumulas-divergencias.md). O acervo próprio já traz a correção. Confira sempre no site do tribunal.
 
 ## Estrutura de pastas
 

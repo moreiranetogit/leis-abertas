@@ -1,15 +1,15 @@
 # Progresso — leis-abertas
 
-Gerado em 2026-12-03T18:16:18-03:00 por `scripts/progresso.py`. Conta a base importada de ctresb/leis e o acervo próprio (leis-abertas-acervo); cada série vale pelo maior dos dois.
+Gerado em 2026-12-03T18:27:12-03:00 por `scripts/progresso.py`. Conta a base importada de ctresb/leis e o acervo próprio (leis-abertas-acervo); cada série vale pelo maior dos dois.
 
-**Projeto:** 29/45 tarefas (64%) · **Acervo:** 144.559 documentos
+**Projeto:** 30/45 tarefas (67%) · **Acervo:** 144.559 documentos
 
 ## Fases
 
 | Fase | Feitas | % |
 |---|---:|---:|
 | Fase 0 — Fundação | 11/13 | 85% |
-| Fase 1 — Consulta | 5/7 | 71% |
+| Fase 1 — Consulta | 6/7 | 86% |
 | Fase 2 — Paraná | 2/6 | 33% |
 | Fase 3 — Jurisprudência consolidada | 7/9 | 78% |
 | Fase 4 — Atualização autônoma | 4/10 | 40% |
@@ -38,7 +38,7 @@ Gerado em 2026-12-03T18:16:18-03:00 por `scripts/progresso.py`. Conta a base imp
 - [x] Bateria de 10 perguntas de teste aprovada
 - [x] Corrigir forma de execução da CLI no README e na skill
 - [ ] Índice com corpo completo (busca no texto)
-- [ ] Fazer a CLI ler também o acervo próprio (súmulas corrigidas, PR, FONAJE)
+- [x] Fazer a CLI ler também o acervo próprio (súmulas corrigidas, PR, FONAJE)
 
 ### Fase 2 — Paraná
 

@@ -1,14 +1,14 @@
 {
  "projeto": "leis-abertas",
- "gerado_em": "2026-12-03T18:16:18-03:00",
+ "gerado_em": "2026-12-03T18:27:12-03:00",
  "acervo_dir": [
   "../Leis REPO",
   "../leis-abertas-acervo"
  ],
  "acervo_nota": "Conta a base importada de ctresb/leis e o acervo próprio (leis-abertas-acervo); cada série vale pelo maior dos dois.",
  "contagem_por": "Leis REPO: git ls-tree HEAD; leis-abertas-acervo: git ls-tree HEAD",
- "projeto_pct": 64.44444444444444,
- "tarefas_feitas": 29,
+ "projeto_pct": 66.66666666666667,
+ "tarefas_feitas": 30,
  "tarefas_total": 45,
  "acervo_total": 144559,
  "acervo_pct_metas": 99.76634973511925,
@@ -104,12 +104,12 @@
     },
     {
      "t": "Fazer a CLI ler também o acervo próprio (súmulas corrigidas, PR, FONAJE)",
-     "feito": false
+     "feito": true
     }
    ],
-   "feitas": 5,
+   "feitas": 6,
    "total": 7,
-   "pct": 71.42857142857143
+   "pct": 85.71428571428571
   },
   {
    "id": "F2",

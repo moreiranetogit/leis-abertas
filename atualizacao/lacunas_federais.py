@@ -41,7 +41,7 @@ from pathlib import Path
 VERSAO = "0.1"
 USER_AGENT = "leis-abertas/0.1 (coletor de legislacao; projeto aberto)"
 API_LISTA = "https://legis.senado.leg.br/dadosabertos/legislacao/lista"
-ACERVO_PADRAO = Path(os.environ.get("LEIS_ACERVO") or Path(__file__).resolve().parents[2] / "leis-abertas-acervo")
+ACERVO_PADRAO = Path(os.environ.get("LEIS_ACERVO", "").split(os.pathsep)[-1] or Path(__file__).resolve().parents[2] / "leis-abertas-acervo")
 INTERVALO_MINIMO = 1.0  # segundos entre inícios de requisição (limite: 1 req/s)
 INTERVALO_PADRAO = 1.1
 
