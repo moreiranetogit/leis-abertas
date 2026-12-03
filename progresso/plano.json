@@ -43,8 +43,8 @@
           "feito": false
         },
         {
-          "t": "Clone limpo funcionando no Windows",
-          "feito": false
+          "t": "Clone limpo do código funcionando no Windows",
+          "feito": true
         },
         {
           "t": "Estrutura local do repositório (git init, sem publicar)",
@@ -57,6 +57,10 @@
         {
           "t": "Publicar o repositório de código no GitHub",
           "feito": true
+        },
+        {
+          "t": "Publicar o acervo e testar clone limpo no Windows",
+          "feito": false
         }
       ]
     },
@@ -205,6 +209,10 @@
         {
           "t": "Programar revisões semanal e mensal",
           "feito": true
+        },
+        {
+          "t": "Baixar o texto das leis federais novas (hoje a revisão só detecta)",
+          "feito": false
         }
       ]
     }
@@ -395,7 +403,7 @@
     },
     {
       "grupo": "Jurisprudência",
-      "nome": "CJF — enunciados das Jornadas",
+      "nome": "CJF — enunciados das Jornadas (suspenso)",
       "caminhos": [
         "jurisprudencia/cjf"
       ],

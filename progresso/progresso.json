@@ -1,16 +1,16 @@
 {
  "projeto": "leis-abertas",
- "gerado_em": "2026-12-03T18:12:06-03:00",
+ "gerado_em": "2026-12-03T18:16:18-03:00",
  "acervo_dir": [
   "../Leis REPO",
   "../leis-abertas-acervo"
  ],
  "acervo_nota": "Conta a base importada de ctresb/leis e o acervo próprio (leis-abertas-acervo); cada série vale pelo maior dos dois.",
- "contagem_por": "Leis REPO: git ls-tree HEAD; leis-abertas-acervo: varredura de pasta",
- "projeto_pct": 65.11627906976744,
- "tarefas_feitas": 28,
- "tarefas_total": 43,
- "acervo_total": 146336,
+ "contagem_por": "Leis REPO: git ls-tree HEAD; leis-abertas-acervo: git ls-tree HEAD",
+ "projeto_pct": 64.44444444444444,
+ "tarefas_feitas": 29,
+ "tarefas_total": 45,
+ "acervo_total": 144559,
  "acervo_pct_metas": 99.76634973511925,
  "fases": [
   {
@@ -50,8 +50,8 @@
      "feito": false
     },
     {
-     "t": "Clone limpo funcionando no Windows",
-     "feito": false
+     "t": "Clone limpo do código funcionando no Windows",
+     "feito": true
     },
     {
      "t": "Estrutura local do repositório (git init, sem publicar)",
@@ -64,11 +64,15 @@
     {
      "t": "Publicar o repositório de código no GitHub",
      "feito": true
+    },
+    {
+     "t": "Publicar o acervo e testar clone limpo no Windows",
+     "feito": false
     }
    ],
-   "feitas": 10,
-   "total": 12,
-   "pct": 83.33333333333333
+   "feitas": 11,
+   "total": 13,
+   "pct": 84.61538461538461
   },
   {
    "id": "F1",
@@ -224,11 +228,15 @@
     {
      "t": "Programar revisões semanal e mensal",
      "feito": true
+    },
+    {
+     "t": "Baixar o texto das leis federais novas (hoje a revisão só detecta)",
+     "feito": false
     }
    ],
    "feitas": 4,
-   "total": 9,
-   "pct": 44.44444444444444
+   "total": 10,
+   "pct": 40.0
   }
  ],
  "acervo": [
@@ -457,13 +465,13 @@
   },
   {
    "grupo": "Jurisprudência",
-   "nome": "CJF — enunciados das Jornadas",
+   "nome": "CJF — enunciados das Jornadas (suspenso)",
    "caminhos": [
     "jurisprudencia/cjf"
    ],
    "meta": null,
    "fonte_meta": "a medir",
-   "atual": 1777,
+   "atual": 0,
    "pct": null
   },
   {

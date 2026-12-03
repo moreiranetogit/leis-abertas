@@ -1,18 +1,18 @@
 # Progresso — leis-abertas
 
-Gerado em 2026-12-03T18:12:06-03:00 por `scripts/progresso.py`. Conta a base importada de ctresb/leis e o acervo próprio (leis-abertas-acervo); cada série vale pelo maior dos dois.
+Gerado em 2026-12-03T18:16:18-03:00 por `scripts/progresso.py`. Conta a base importada de ctresb/leis e o acervo próprio (leis-abertas-acervo); cada série vale pelo maior dos dois.
 
-**Projeto:** 28/43 tarefas (65%) · **Acervo:** 146.336 documentos
+**Projeto:** 29/45 tarefas (64%) · **Acervo:** 144.559 documentos
 
 ## Fases
 
 | Fase | Feitas | % |
 |---|---:|---:|
-| Fase 0 — Fundação | 10/12 | 83% |
+| Fase 0 — Fundação | 11/13 | 85% |
 | Fase 1 — Consulta | 5/7 | 71% |
 | Fase 2 — Paraná | 2/6 | 33% |
 | Fase 3 — Jurisprudência consolidada | 7/9 | 78% |
-| Fase 4 — Atualização autônoma | 4/9 | 44% |
+| Fase 4 — Atualização autônoma | 4/10 | 40% |
 
 ### Fase 0 — Fundação
 
@@ -24,10 +24,11 @@ Gerado em 2026-12-03T18:12:06-03:00 por `scripts/progresso.py`. Conta a base imp
 - [x] Definir nome e visibilidade dos repositórios
 - [x] Criar repositório de código (README, LICENSE MIT, aviso)
 - [ ] Criar repositório de acervo com snapshot saneado
-- [ ] Clone limpo funcionando no Windows
+- [x] Clone limpo do código funcionando no Windows
 - [x] Estrutura local do repositório (git init, sem publicar)
 - [x] Exportador do acervo com nomes saneados
 - [x] Publicar o repositório de código no GitHub
+- [ ] Publicar o acervo e testar clone limpo no Windows
 
 ### Fase 1 — Consulta
 
@@ -71,6 +72,7 @@ Gerado em 2026-12-03T18:12:06-03:00 por `scripts/progresso.py`. Conta a base imp
 - [ ] Avaliar INLABS como fonte do DOU
 - [x] Incluir LC 238/2026 que falta no acervo
 - [x] Programar revisões semanal e mensal
+- [ ] Baixar o texto das leis federais novas (hoje a revisão só detecta)
 
 ## Acervo
 
@@ -96,5 +98,5 @@ Gerado em 2026-12-03T18:12:06-03:00 por `scripts/progresso.py`. Conta a base imp
 | Jurisprudência | TJPR — súmulas | 83 | ? | — | a medir |
 | Jurisprudência | Turmas Recursais PR — enunciados | 66 | ? | — | a medir |
 | Jurisprudência | FONAJE — enunciados | 328 | 328 | 100% | fonaje.amb.com.br (57º Encontro, mai/2026) |
-| Jurisprudência | CJF — enunciados das Jornadas | 1.777 | ? | — | a medir |
+| Jurisprudência | CJF — enunciados das Jornadas (suspenso) | 0 | ? | — | a medir |
 | Jurisprudência | TJPR — enunciados das Câmaras | 268 | ? | — | a medir |
