@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leis-abertas"
+version = "0.1.0"
+description = "Acervo aberto de legislação e jurisprudência consolidada brasileira em Markdown, com CLI de consulta."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+leis = "leis.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["leis*"]

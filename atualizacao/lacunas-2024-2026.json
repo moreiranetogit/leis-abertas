@@ -1,0 +1,219 @@
+{
+  "gerado_em": "2026-10-23T15:06:11-03:00",
+  "ferramenta": "lacunas_federais.py 0.1",
+  "fonte_api": "https://legis.senado.leg.br/dadosabertos/legislacao/lista",
+  "parametros": {
+    "de": 2024,
+    "ate": 2026,
+    "tipos": [
+      "LEI",
+      "LCP"
+    ],
+    "intervalo_s": 1.1
+  },
+  "acervo": {
+    "caminho": "ctresb/leis (clone local)",
+    "listagem_git": "ls-tree",
+    "commit_head": "15eb09b618ff08a38c4dfee06a91bd139d093f5d",
+    "arquivos_listados": 17023
+  },
+  "resumo": {
+    "LEI": {
+      "api_numeros_unicos": 734,
+      "acervo_numeros_unicos": 734,
+      "presentes": 734,
+      "faltantes_qtd": 0,
+      "extras_qtd": 0
+    },
+    "LCP": {
+      "api_numeros_unicos": 34,
+      "acervo_numeros_unicos": 33,
+      "presentes": 33,
+      "faltantes_qtd": 1,
+      "extras_qtd": 0
+    }
+  },
+  "anos": [
+    {
+      "tipo": "LEI",
+      "ano": 2024,
+      "api_total": 291,
+      "api_numeros_unicos": 291,
+      "api_sem_numero_ou_data": [],
+      "api_numeros_repetidos": [],
+      "acervo_total": 291,
+      "acervo_numeros_unicos": 291,
+      "acervo_numeros_repetidos": [],
+      "acervo_sem_numero": 0,
+      "presentes": 291,
+      "faltantes_qtd": 0,
+      "extras_qtd": 0,
+      "faltantes": [],
+      "extras_no_acervo": [],
+      "divergencias_data": []
+    },
+    {
+      "tipo": "LEI",
+      "ano": 2025,
+      "api_total": 239,
+      "api_numeros_unicos": 239,
+      "api_sem_numero_ou_data": [],
+      "api_numeros_repetidos": [],
+      "acervo_total": 239,
+      "acervo_numeros_unicos": 239,
+      "acervo_numeros_repetidos": [],
+      "acervo_sem_numero": 0,
+      "presentes": 239,
+      "faltantes_qtd": 0,
+      "extras_qtd": 0,
+      "faltantes": [],
+      "extras_no_acervo": [],
+      "divergencias_data": []
+    },
+    {
+      "tipo": "LEI",
+      "ano": 2026,
+      "api_total": 204,
+      "api_numeros_unicos": 204,
+      "api_sem_numero_ou_data": [],
+      "api_numeros_repetidos": [],
+      "acervo_total": 204,
+      "acervo_numeros_unicos": 204,
+      "acervo_numeros_repetidos": [],
+      "acervo_sem_numero": 0,
+      "presentes": 204,
+      "faltantes_qtd": 0,
+      "extras_qtd": 0,
+      "faltantes": [],
+      "extras_no_acervo": [],
+      "divergencias_data": []
+    },
+    {
+      "tipo": "LCP",
+      "ano": 2024,
+      "api_total": 7,
+      "api_numeros_unicos": 7,
+      "api_sem_numero_ou_data": [],
+      "api_numeros_repetidos": [],
+      "acervo_total": 7,
+      "acervo_numeros_unicos": 7,
+      "acervo_numeros_repetidos": [],
+      "acervo_sem_numero": 0,
+      "presentes": 7,
+      "faltantes_qtd": 0,
+      "extras_qtd": 0,
+      "faltantes": [],
+      "extras_no_acervo": [],
+      "divergencias_data": []
+    },
+    {
+      "tipo": "LCP",
+      "ano": 2025,
+      "api_total": 13,
+      "api_numeros_unicos": 13,
+      "api_sem_numero_ou_data": [],
+      "api_numeros_repetidos": [],
+      "acervo_total": 13,
+      "acervo_numeros_unicos": 13,
+      "acervo_numeros_repetidos": [],
+      "acervo_sem_numero": 0,
+      "presentes": 13,
+      "faltantes_qtd": 0,
+      "extras_qtd": 0,
+      "faltantes": [],
+      "extras_no_acervo": [],
+      "divergencias_data": []
+    },
+    {
+      "tipo": "LCP",
+      "ano": 2026,
+      "api_total": 14,
+      "api_numeros_unicos": 14,
+      "api_sem_numero_ou_data": [],
+      "api_numeros_repetidos": [],
+      "acervo_total": 13,
+      "acervo_numeros_unicos": 13,
+      "acervo_numeros_repetidos": [],
+      "acervo_sem_numero": 0,
+      "presentes": 13,
+      "faltantes_qtd": 1,
+      "extras_qtd": 0,
+      "faltantes": [
+        {
+          "numero": 238,
+          "data": "2026-10-21",
+          "ementa": "Altera a Lei Complementar nº 123, de 14 de dezembro de 2006 (Lei do Simples Nacional), para atualizar o limite de receita bruta anual e o número de empregados do Microempreendedor Individual (MEI), conceder remissão de créditos de titularidade da União de sua responsabilidade e dispor sobre a aplicação da medida.",
+          "id": "44276013",
+          "norma": "LCP-238-2026-10-21",
+          "nome": "Lei Complementar nº 238 de 21/10/2026",
+          "tipo_api": "LCP",
+          "arquivo_esperado": "federal/leis-complementares/2026/lcp-238-2026-10-21.md"
+        }
+      ],
+      "extras_no_acervo": [],
+      "divergencias_data": []
+    }
+  ],
+  "faltantes_mais_recentes": [
+    {
+      "numero": 238,
+      "data": "2026-10-21",
+      "ementa": "Altera a Lei Complementar nº 123, de 14 de dezembro de 2006 (Lei do Simples Nacional), para atualizar o limite de receita bruta anual e o número de empregados do Microempreendedor Individual (MEI), conceder remissão de créditos de titularidade da União de sua responsabilidade e dispor sobre a aplicação da medida.",
+      "id": "44276013",
+      "norma": "LCP-238-2026-10-21",
+      "nome": "Lei Complementar nº 238 de 21/10/2026",
+      "tipo_api": "LCP",
+      "arquivo_esperado": "federal/leis-complementares/2026/lcp-238-2026-10-21.md",
+      "tipo": "LCP",
+      "ano": 2026
+    }
+  ],
+  "avisos": [
+    "git ls-files falhou ou veio vazio (código 3221225477): error: invalid path 'estaduais/ES/leis-ordinarias/1985/lei-3737-1985-idES-245.\".md'",
+    "LEI: 143 arquivo(s) do acervo fora do padrão de nome (ex.: federal/leis-ordinarias/1891/lei-14-a-1891-10-16.md); não entram na comparação."
+  ],
+  "consultas": [
+    {
+      "tipo": "LEI",
+      "ano": 2024,
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?tipo=LEI&ano=2024",
+      "itens": 291,
+      "versao_api": "23/10/2026 15:02:32"
+    },
+    {
+      "tipo": "LEI",
+      "ano": 2025,
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?tipo=LEI&ano=2025",
+      "itens": 239,
+      "versao_api": "23/10/2026 15:05:37"
+    },
+    {
+      "tipo": "LEI",
+      "ano": 2026,
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?tipo=LEI&ano=2026",
+      "itens": 204,
+      "versao_api": "23/10/2026 15:05:37"
+    },
+    {
+      "tipo": "LCP",
+      "ano": 2024,
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?tipo=LCP&ano=2024",
+      "itens": 7,
+      "versao_api": "23/10/2026 14:57:37"
+    },
+    {
+      "tipo": "LCP",
+      "ano": 2025,
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?tipo=LCP&ano=2025",
+      "itens": 13,
+      "versao_api": "23/10/2026 15:05:37"
+    },
+    {
+      "tipo": "LCP",
+      "ano": 2026,
+      "url": "https://legis.senado.leg.br/dadosabertos/legislacao/lista?tipo=LCP&ano=2026",
+      "itens": 14,
+      "versao_api": "23/10/2026 15:05:37"
+    }
+  ]
+}

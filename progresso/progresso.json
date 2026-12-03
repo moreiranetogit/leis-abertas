@@ -1,0 +1,481 @@
+{
+ "projeto": "leis-abertas",
+ "gerado_em": "2026-12-03T18:12:06-03:00",
+ "acervo_dir": [
+  "../Leis REPO",
+  "../leis-abertas-acervo"
+ ],
+ "acervo_nota": "Conta a base importada de ctresb/leis e o acervo próprio (leis-abertas-acervo); cada série vale pelo maior dos dois.",
+ "contagem_por": "Leis REPO: git ls-tree HEAD; leis-abertas-acervo: varredura de pasta",
+ "projeto_pct": 65.11627906976744,
+ "tarefas_feitas": 28,
+ "tarefas_total": 43,
+ "acervo_total": 146336,
+ "acervo_pct_metas": 99.76634973511925,
+ "fases": [
+  {
+   "id": "F0",
+   "nome": "Fase 0 — Fundação",
+   "tarefas": [
+    {
+     "t": "Instalar base inicial (ctresb/leis) em checkout parcial",
+     "feito": true
+    },
+    {
+     "t": "Mover projeto para o disco D:",
+     "feito": true
+    },
+    {
+     "t": "Instalar e autenticar GitHub CLI",
+     "feito": true
+    },
+    {
+     "t": "Redigir PRD v0.1",
+     "feito": true
+    },
+    {
+     "t": "Painel de progresso (script + mod)",
+     "feito": true
+    },
+    {
+     "t": "Definir nome e visibilidade dos repositórios",
+     "feito": true
+    },
+    {
+     "t": "Criar repositório de código (README, LICENSE MIT, aviso)",
+     "feito": true
+    },
+    {
+     "t": "Criar repositório de acervo com snapshot saneado",
+     "feito": false
+    },
+    {
+     "t": "Clone limpo funcionando no Windows",
+     "feito": false
+    },
+    {
+     "t": "Estrutura local do repositório (git init, sem publicar)",
+     "feito": true
+    },
+    {
+     "t": "Exportador do acervo com nomes saneados",
+     "feito": true
+    },
+    {
+     "t": "Publicar o repositório de código no GitHub",
+     "feito": true
+    }
+   ],
+   "feitas": 10,
+   "total": 12,
+   "pct": 83.33333333333333
+  },
+  {
+   "id": "F1",
+   "nome": "Fase 1 — Consulta",
+   "tarefas": [
+    {
+     "t": "Índice SQLite FTS5",
+     "feito": true
+    },
+    {
+     "t": "CLI leis (norma, artigo, sumula, buscar, texto)",
+     "feito": true
+    },
+    {
+     "t": "Skill de consulta para o Claude",
+     "feito": true
+    },
+    {
+     "t": "Bateria de 10 perguntas de teste aprovada",
+     "feito": true
+    },
+    {
+     "t": "Corrigir forma de execução da CLI no README e na skill",
+     "feito": true
+    },
+    {
+     "t": "Índice com corpo completo (busca no texto)",
+     "feito": false
+    },
+    {
+     "t": "Fazer a CLI ler também o acervo próprio (súmulas corrigidas, PR, FONAJE)",
+     "feito": false
+    }
+   ],
+   "feitas": 5,
+   "total": 7,
+   "pct": 71.42857142857143
+  },
+  {
+   "id": "F2",
+   "nome": "Fase 2 — Paraná",
+   "tarefas": [
+    {
+     "t": "Coletor legislacao.pr.gov.br (metadados + compilado)",
+     "feito": true
+    },
+    {
+     "t": "Tratamento de revogados e corrigendas",
+     "feito": true
+    },
+    {
+     "t": "Contagem por ano conferida contra o portal",
+     "feito": false
+    },
+    {
+     "t": "Amostra de 30 normas conferida no texto oficial",
+     "feito": false
+    },
+    {
+     "t": "Coleta completa PR 1989-2026 (lenta, sem bloqueio)",
+     "feito": false
+    },
+    {
+     "t": "Fechar lacunas das leis de 2024 (409 de 419)",
+     "feito": false
+    }
+   ],
+   "feitas": 2,
+   "total": 6,
+   "pct": 33.333333333333336
+  },
+  {
+   "id": "F3",
+   "nome": "Fase 3 — Jurisprudência consolidada",
+   "tarefas": [
+    {
+     "t": "Súmulas do TJPR",
+     "feito": true
+    },
+    {
+     "t": "Enunciados das Turmas Recursais do PR",
+     "feito": true
+    },
+    {
+     "t": "Enunciados do FONAJE",
+     "feito": true
+    },
+    {
+     "t": "Enunciados das Jornadas do CJF",
+     "feito": true
+    },
+    {
+     "t": "Atualização de STF e STJ",
+     "feito": false
+    },
+    {
+     "t": "Súmulas STJ 650-676 (PDF VerbetesSTJ)",
+     "feito": true
+    },
+    {
+     "t": "Coletor FONAJE (fonaje.amb.com.br)",
+     "feito": true
+    },
+    {
+     "t": "Coletor TST (livro oficial em PDF)",
+     "feito": true
+    },
+    {
+     "t": "Decidir coleta do CJF (robots.txt ilegível)",
+     "feito": false
+    }
+   ],
+   "feitas": 7,
+   "total": 9,
+   "pct": 77.77777777777777
+  },
+  {
+   "id": "F4",
+   "nome": "Fase 4 — Atualização autônoma",
+   "tarefas": [
+    {
+     "t": "Agente mensal via DOU + portal do PR",
+     "feito": false
+    },
+    {
+     "t": "Relatório mensal de mudanças",
+     "feito": false
+    },
+    {
+     "t": "Alerta de falha de coletor",
+     "feito": false
+    },
+    {
+     "t": "Dois ciclos mensais completos",
+     "feito": false
+    },
+    {
+     "t": "Verificador de lacunas federais (API do Senado)",
+     "feito": true
+    },
+    {
+     "t": "Monitor do DOU (script pronto; site bloqueou o teste)",
+     "feito": true
+    },
+    {
+     "t": "Avaliar INLABS como fonte do DOU",
+     "feito": false
+    },
+    {
+     "t": "Incluir LC 238/2026 que falta no acervo",
+     "feito": true
+    },
+    {
+     "t": "Programar revisões semanal e mensal",
+     "feito": true
+    }
+   ],
+   "feitas": 4,
+   "total": 9,
+   "pct": 44.44444444444444
+  }
+ ],
+ "acervo": [
+  {
+   "grupo": "Federal",
+   "nome": "Constituição Federal",
+   "caminhos": [
+    "constituicao.md"
+   ],
+   "meta": 1,
+   "fonte_meta": "ctresb/leis plano.py",
+   "atual": 1,
+   "pct": 100.0
+  },
+  {
+   "grupo": "Federal",
+   "nome": "Emendas constitucionais",
+   "caminhos": [
+    "federal/emendas-constitucionais"
+   ],
+   "meta": 172,
+   "fonte_meta": "ctresb/leis plano.py",
+   "atual": 172,
+   "pct": 100.0
+  },
+  {
+   "grupo": "Federal",
+   "nome": "Leis ordinárias",
+   "caminhos": [
+    "federal/leis-ordinarias"
+   ],
+   "meta": 16883,
+   "fonte_meta": "ctresb/leis plano.py",
+   "atual": 16784,
+   "pct": 99.41361132500148
+  },
+  {
+   "grupo": "Federal",
+   "nome": "Leis complementares",
+   "caminhos": [
+    "federal/leis-complementares"
+   ],
+   "meta": 239,
+   "fonte_meta": "ctresb/leis plano.py",
+   "atual": 239,
+   "pct": 100.0
+  },
+  {
+   "grupo": "Federal",
+   "nome": "Decretos-leis",
+   "caminhos": [
+    "federal/decretos-lei"
+   ],
+   "meta": 12378,
+   "fonte_meta": "ctresb/leis plano.py",
+   "atual": 12376,
+   "pct": 99.98384230085635
+  },
+  {
+   "grupo": "Federal",
+   "nome": "Medidas provisórias",
+   "caminhos": [
+    "federal/medidas-provisorias"
+   ],
+   "meta": 7497,
+   "fonte_meta": "ctresb/leis plano.py",
+   "atual": 7499,
+   "pct": 100.0
+  },
+  {
+   "grupo": "Federal",
+   "nome": "Decretos (numerados e não numerados)",
+   "caminhos": [
+    "federal/decretos",
+    "federal/decretos-nao-numerados"
+   ],
+   "meta": null,
+   "fonte_meta": "universo a medir",
+   "atual": 98872,
+   "pct": null
+  },
+  {
+   "grupo": "Paraná",
+   "nome": "Constituição e emendas do PR",
+   "caminhos": [
+    "estaduais/PR/constituicao",
+    "estaduais/PR/emendas-constitucionais"
+   ],
+   "meta": null,
+   "fonte_meta": "a medir no portal do PR",
+   "atual": 61,
+   "pct": null
+  },
+  {
+   "grupo": "Paraná",
+   "nome": "Leis e leis complementares do PR",
+   "caminhos": [
+    "estaduais/PR/leis-ordinarias",
+    "estaduais/PR/leis-complementares"
+   ],
+   "meta": null,
+   "fonte_meta": "a medir no portal do PR",
+   "atual": 770,
+   "pct": null
+  },
+  {
+   "grupo": "Paraná",
+   "nome": "Decretos do PR",
+   "caminhos": [
+    "estaduais/PR/decretos"
+   ],
+   "meta": null,
+   "fonte_meta": "a medir no portal do PR",
+   "atual": 0,
+   "pct": null
+  },
+  {
+   "grupo": "Paraná",
+   "nome": "Normas municipais do PR",
+   "caminhos": [
+    "municipais/PR"
+   ],
+   "meta": null,
+   "fonte_meta": "universo a medir",
+   "atual": 1306,
+   "pct": null
+  },
+  {
+   "grupo": "Jurisprudência",
+   "nome": "STF — súmulas vinculantes",
+   "caminhos": [
+    "jurisprudencia/stf/sumulas-vinculantes"
+   ],
+   "meta": 62,
+   "fonte_meta": "ctresb/leis plano.py",
+   "atual": 62,
+   "pct": 100.0
+  },
+  {
+   "grupo": "Jurisprudência",
+   "nome": "STF — súmulas",
+   "caminhos": [
+    "jurisprudencia/stf/sumulas"
+   ],
+   "meta": 736,
+   "fonte_meta": "ctresb/leis plano.py",
+   "atual": 736,
+   "pct": 100.0
+  },
+  {
+   "grupo": "Jurisprudência",
+   "nome": "STF — repercussão geral",
+   "caminhos": [
+    "jurisprudencia/stf/repercussao-geral"
+   ],
+   "meta": 1489,
+   "fonte_meta": "ctresb/leis plano.py",
+   "atual": 1494,
+   "pct": 100.0
+  },
+  {
+   "grupo": "Jurisprudência",
+   "nome": "STJ — súmulas",
+   "caminhos": [
+    "jurisprudencia/stj/sumulas"
+   ],
+   "meta": 676,
+   "fonte_meta": "VerbetesSTJ.pdf (dez/2025)",
+   "atual": 676,
+   "pct": 100.0
+  },
+  {
+   "grupo": "Jurisprudência",
+   "nome": "STJ — repetitivos",
+   "caminhos": [
+    "jurisprudencia/stj/repetitivos"
+   ],
+   "meta": 1474,
+   "fonte_meta": "ctresb/leis plano.py",
+   "atual": 1474,
+   "pct": 100.0
+  },
+  {
+   "grupo": "Jurisprudência",
+   "nome": "TST — súmulas e OJs",
+   "caminhos": [
+    "jurisprudencia/tst"
+   ],
+   "meta": 1292,
+   "fonte_meta": "livro oficial TST 2025 (súmulas, OJs e PNs)",
+   "atual": 1292,
+   "pct": 100.0
+  },
+  {
+   "grupo": "Jurisprudência",
+   "nome": "TJPR — súmulas",
+   "caminhos": [
+    "jurisprudencia/tjpr/sumulas"
+   ],
+   "meta": null,
+   "fonte_meta": "a medir",
+   "atual": 83,
+   "pct": null
+  },
+  {
+   "grupo": "Jurisprudência",
+   "nome": "Turmas Recursais PR — enunciados",
+   "caminhos": [
+    "jurisprudencia/tjpr/turmas-recursais"
+   ],
+   "meta": null,
+   "fonte_meta": "a medir",
+   "atual": 66,
+   "pct": null
+  },
+  {
+   "grupo": "Jurisprudência",
+   "nome": "FONAJE — enunciados",
+   "caminhos": [
+    "jurisprudencia/fonaje"
+   ],
+   "meta": 328,
+   "fonte_meta": "fonaje.amb.com.br (57º Encontro, mai/2026)",
+   "atual": 328,
+   "pct": 100.0
+  },
+  {
+   "grupo": "Jurisprudência",
+   "nome": "CJF — enunciados das Jornadas",
+   "caminhos": [
+    "jurisprudencia/cjf"
+   ],
+   "meta": null,
+   "fonte_meta": "a medir",
+   "atual": 1777,
+   "pct": null
+  },
+  {
+   "grupo": "Jurisprudência",
+   "nome": "TJPR — enunciados das Câmaras",
+   "caminhos": [
+    "jurisprudencia/tjpr/enunciados-camaras"
+   ],
+   "meta": null,
+   "fonte_meta": "a medir",
+   "atual": 268,
+   "pct": null
+  }
+ ]
+}

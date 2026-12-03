@@ -1,0 +1,9 @@
+dados/
+_fonte/
+__pycache__/
+*.pyc
+.venv/
+*.sqlite
+*.log
+# fora da publicação até resolver a leitura do robots.txt (ver docs/PRD.md, seção 11)
+coletores/cjf.py
